@@ -38,3 +38,31 @@ export async function DELETE(request){
         message:"Student deleted.."
     })
 }
+
+// PUT API--Updated
+export async function PUT(request) {
+
+    const { searchParams } = new URL(request.url);
+    const id = searchParams.get("id");
+
+    const body = await request.json();
+
+    const student = students.find(
+        (s) => String(s.id) === String(id)
+    );
+
+    if (!student) {
+        return NextResponse.json(
+            { message: "Student not found" },
+            { status: 404 }
+        );
+    }
+
+    student.name = body.name;
+    student.age = Number(body.age);
+
+    return NextResponse.json({
+        message: "Student updated successfully",
+        student: student
+    });
+}
