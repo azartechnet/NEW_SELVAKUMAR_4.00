@@ -2,6 +2,42 @@ import db from "@/app/lib/db";
 
 export const runtime="nodejs";
 
+//Add the data
+
+export async function POST(request)
+{
+    try
+    {
+        const {name,email,course}=await request.json();
+        if(!name?.trim()||!email?.trim()||!course?.trim())
+        {
+            return Response.json(
+                {message:"All fields are required"},
+                {status:400}
+            )
+        }
+
+        const [result]=await db.execute(`INSERT into students(name,email,course)values(?,?,?)`,
+            [name.trim(),email.trim(),course.trim()]
+        )
+        return Response.json(
+            {
+                message:"Studend added..",
+                id:result.insertId,
+                name:name.trim(),
+                email:email.trim(),
+                course:course.trim()
+            },
+            {status:201}
+        )
+    }
+    catch(error)
+    {
+        console.log(error);
+    }
+}
+
+
 //get All students
 export async function GET()
 {
